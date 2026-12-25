@@ -1,0 +1,6 @@
+{
+  "name": "For Christie",
+  "description": "A simple, heartfelt apology letter and tulip garden made for Christie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

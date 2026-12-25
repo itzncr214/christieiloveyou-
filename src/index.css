@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-ink: #2c1920;
+  --color-ink-soft: #63444f;
+  --color-tulip: #b83b5e;
+  --color-tulip-deep: #962b4a;
+  --color-tulip-glow: #f4b8c7;
+  --color-sage: #3d634c;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: radial-gradient(circle at 50% 28%, #fff6f7 0%, #f9e4ea 42%, #f0cfd8 100%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+/* Soft ambient light pools */
+@keyframes glow-breathe {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-50%, -10px, 0) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+.animate-glow-breathe {
+  animation: glow-breathe 6.5s ease-in-out infinite;
+}
+
+/* Continuous gentle breeze sway for stems */
+@keyframes sway-center {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes sway-left {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(-9.5deg);
+  }
+}
+
+@keyframes sway-right {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(9.5deg);
+  }
+}
+
+@keyframes sway-left-hug {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+}
+
+@keyframes sway-right-hug {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+.stem-sway-center {
+  transform-box: view-box;
+  transform-origin: 200px 410px;
+  animation: sway-center 5.4s ease-in-out infinite;
+}
+
+.stem-sway-left {
+  transform-box: view-box;
+  transform-origin: 185px 410px;
+  animation: sway-left 6.2s ease-in-out infinite;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stem-sway-right {
+  transform-box: view-box;
+  transform-origin: 215px 410px;
+  animation: sway-right 5.8s ease-in-out infinite;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stem-sway-left-hug {
+  transform-box: view-box;
+  transform-origin: 185px 410px;
+  animation: sway-left-hug 4.4s ease-in-out infinite;
+}
+
+.stem-sway-right-hug {
+  transform-box: view-box;
+  transform-origin: 215px 410px;
+  animation: sway-right-hug 4.4s ease-in-out infinite;
+}
+
+/* Soft leaf breathing */
+@keyframes leaf-rustle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+.animate-leaf-rustle {
+  animation: leaf-rustle 5s ease-in-out infinite;
+}
+
+/* Floating ambient bokeh specks */
+@keyframes float-mote {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(var(--mote-x, 18px), -90px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-float-mote {
+  animation: float-mote var(--mote-dur, 7s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+/* Drifting tulip petals */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  86% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 45px), 108vh, 0) rotate(var(--drift-rot, 240deg));
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation: petal-fall var(--drift-dur, 7.5s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--drift-delay, 0s) forwards;
+}
+
+.animate-petal-ambient {
+  animation: petal-fall var(--drift-dur, 11s) linear var(--drift-delay, 0s) infinite;
+}
+
+/* Text gentle fade-rise */
+@keyframes note-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-note-enter {
+  animation: note-enter 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle tap invitation pulse on closed bud */
+@keyframes bud-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.12;
+  }
+}
+
+.animate-bud-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bud-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-glow-breathe,
+  .stem-sway-center,
+  .stem-sway-left,
+  .stem-sway-right,
+  .stem-sway-left-hug,
+  .stem-sway-right-hug,
+  .animate-leaf-rustle,
+  .animate-float-mote,
+  .animate-petal-fall,
+  .animate-petal-ambient,
+  .animate-bud-pulse {
+    animation: none !important;
+  }
+  .animate-note-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
